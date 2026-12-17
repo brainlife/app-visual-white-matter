@@ -46,7 +46,7 @@ Generates wedge-by-eccentricity ROIs from the pRF polar angle and eccentricity s
 | `parc` | `neuro/parcellation/volume` | Polar angle x eccentricity volumetric parcellation in DWI space. |
 | `cortexmap` | `neuro/cortexmap` | Cortexmap with the polar angle x eccentricity surface maps. |
 | `track` | `neuro/track/tck` | Tractogram of the streamlines connecting the regions. |
-| `tracts` | `neuro/tcks` | One .tck file per region pair. |
+| `tracts` | `neuro/tcks` | One .tck file per region pair in `tcks/`, listed in `tcks.json`. |
 | `wmc` | `neuro/wmc` | White matter classification of the region-to-region tracts, with region surfaces for viewing. |
 | `net-stats` | `neuro/net-stats` | CSV tables of network statistics. |
 | `raw` | `raw` | Intermediate files kept for debugging. |
@@ -131,6 +131,7 @@ You need [Singularity/Apptainer](https://apptainer.org/) and [`jq`](https://jqla
 ```text
 track/track.tck         streamlines connecting the regions
 tracts/tcks/            one .tck file per pair of regions
+tracts/tcks.json        one entry per tract: {"name", "filename", "nfibers"} (neuro/tcks index)
 connectomes/track/      count_out, density_out, length_out and denlen_out connectivity matrices
 networks/track/         one network per measure, with measurements/
 net-stats/net-stats/    conmats.csv, global_measures.csv and local_measures.csv

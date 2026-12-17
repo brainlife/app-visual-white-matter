@@ -41,4 +41,6 @@ fi
 ## clean up
 mv *.func.gii ./cortexmap/cortexmap/func/
 [ ! -d tracts ] && mkdir tracts tracts/tcks && mv *.tck ./tracts/tcks/
+# list the bundles in tracts/tcks.json (name, file, streamline count), as neuro/tcks expects
+singularity exec -e docker://brainlife/dipy:1.4.0 python3 ./src/connectomics/make_tcks_json.py tracts || echo "no tracts; tracts/tcks.json not written"
 mv *.nii.gz *.mif c_ras.mat *.txt *.pial ./metric ./raw/
