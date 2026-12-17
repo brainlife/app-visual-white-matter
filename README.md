@@ -39,7 +39,7 @@ Assigns streamline endpoints to the regions of the visual-area parcellation with
 | Output | Datatype | Description |
 |---|---|---|
 | `track` | `neuro/track/tck` | Tractogram of the streamlines connecting visual areas. |
-| `tracts` | `neuro/tcks` | One .tck file per pair of visual areas. |
+| `tracts` | `neuro/tcks` | One .tck file per pair of visual areas in `tcks/`, listed in `tcks.json`. |
 | `connectomes` | `neuro/conmats` | Count, density and length connectivity matrices between visual areas. |
 | `networks` | `generic/networks` | Networks built from the connectomes, with network measurements. |
 | `net-stats` | `neuro/net-stats` | CSV tables of network statistics. |
@@ -119,6 +119,7 @@ You need [Singularity/Apptainer](https://apptainer.org/) and [`jq`](https://jqla
 ```text
 track/track.tck         streamlines connecting the regions
 tracts/tcks/            one .tck file per pair of regions
+tracts/tcks.json        one entry per tract: {"name", "filename", "nfibers"} (neuro/tcks index)
 connectomes/track/      count_out, density_out, length_out and denlen_out connectivity matrices
 networks/track/         one network per measure, with measurements/
 net-stats/net-stats/    conmats.csv, global_measures.csv and local_measures.csv
